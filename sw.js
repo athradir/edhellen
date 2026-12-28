@@ -1,4 +1,4 @@
-const CACHE='edhellen-v3-20261228';
+const CACHE='edhellen-v3.1-20261228-fonts';
 const FILES=['./','./index.html','./style.css','./app.js','./data.js','./manifest.json','./icon-192.png','./icon-512.png','./icon-maskable-512.png'];
 self.addEventListener('install',e=>e.waitUntil(caches.open(CACHE).then(c=>c.addAll(FILES.map(url=>new Request(url,{cache:'reload'})))).then(()=>self.skipWaiting())));
 self.addEventListener('activate',e=>e.waitUntil(caches.keys().then(ks=>Promise.all(ks.filter(k=>k.startsWith('edhellen-')&&k!==CACHE).map(k=>caches.delete(k)))).then(()=>self.clients.claim())));
